@@ -73,35 +73,32 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 @media(max-width:820px){.nav ul{display:none}}
 @media(max-width:420px){.carro-btn .t{display:none}.nav .marca img{height:36px}}
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding-top:104px;background:radial-gradient(55% 50% at 80% 50%,#3a3f9a 0%,transparent 70%),var(--navy)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(10px,3vw,40px);min-height:calc(100svh - 104px);padding-bottom:130px}
-.hw{position:relative;margin-bottom:clamp(44px,6vw,72px)}
-.hero h1{font-size:clamp(4.4rem,13vw,11rem)}
+/* hero inmersivo: la foto ocupa el lado derecho y se funde con el azul */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:100svh;background:var(--navy);isolation:isolate}
+.hero-foto{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:72%}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(22,29,79,.78) 10%,rgba(22,29,79,.2) 22%,rgba(22,29,79,0) 30%),linear-gradient(0deg,rgba(22,29,79,.75) 0%,rgba(22,29,79,0) 26%),linear-gradient(180deg,rgba(22,29,79,.55) 0%,rgba(22,29,79,0) 16%)}
+.hero .wrap{width:100%;padding-top:96px;padding-bottom:120px}
+.hero-txt{max-width:600px}
+.hw{position:relative;margin-bottom:clamp(40px,5vw,60px)}
+.hero h1{font-size:clamp(4.4rem,10vw,9rem);text-shadow:0 4px 30px rgba(22,29,79,.5)}
 .hero h1 span{display:block}
 .hero h1 .b{color:var(--rosa)}
-.hero .script.a{position:absolute;left:.1em;bottom:-.5em;font-size:clamp(2.2rem,6.4vw,5.6rem);color:var(--oro);rotate:-7deg;transform-origin:left;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.35)}
-.hero .sub{max-width:34ch;font-size:clamp(1.05rem,1.4vw,1.3rem);opacity:.92}
+.hero .script.a{position:absolute;left:.1em;bottom:-.5em;font-size:clamp(2.2rem,6vw,5.2rem);color:var(--oro);rotate:-7deg;transform-origin:left;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hero .sub{max-width:34ch;font-size:clamp(1.05rem,1.4vw,1.3rem);opacity:.95}
 .hero .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero .datos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-weight:700;font-size:.9rem;opacity:.85;list-style:none;padding:0}
+.hero-lineas{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:26px;max-width:520px}
+.hero-lineas a{display:inline-flex;align-items:center;gap:.45em;padding:.25em .85em .25em .25em;border-radius:99px;background:rgba(255,245,232,.12);border:1px solid rgba(255,245,232,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:700;font-size:.9rem;text-decoration:none;transition:background .15s,transform .15s}
+.hero-lineas a:hover{background:rgba(255,245,232,.24);transform:translateY(-2px)}
+.hero-lineas img{width:1.9em;height:1.9em;border-radius:50%;object-fit:cover}
+.hero .datos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-weight:700;font-size:.88rem;opacity:.85;list-style:none;padding:0}
 .hero .datos li::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--turquesa);margin-right:.5em}
-.hero-img{position:relative;justify-self:end;width:min(100%,600px);aspect-ratio:1}
-.hero-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--rosa);box-shadow:0 0 0 10px rgba(236,58,124,.18);animation:flota 7s ease-in-out infinite}
-@keyframes flota{50%{transform:translateY(-12px) rotate(.8deg)}}
-.sticker{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:.45em;padding:.28em .95em .28em .28em;border-radius:99px;font-weight:800;font-size:clamp(.85rem,1.3vw,1.05rem);border:3px solid var(--tinta);box-shadow:0 4px 0 var(--tinta);white-space:nowrap;text-decoration:none;color:var(--tinta);transition:transform .2s}
-.sticker:hover{transform:scale(1.08)}
-.sticker img{width:2.3em;height:2.3em;border-radius:50%;object-fit:cover;border:2px solid var(--tinta);flex:none}
-.s1{left:-8%;top:8%;background:var(--oro);rotate:-10deg}
-.s2{right:-4%;top:2%;background:var(--turquesa);rotate:8deg}
-.s3{left:-12%;top:46%;background:var(--rosa-2);rotate:6deg}
-.s4{right:-8%;top:44%;background:var(--lila);rotate:-7deg}
-.s5{left:2%;bottom:2%;background:#fff;rotate:-4deg}
-.s6{right:2%;bottom:0;background:var(--oro);rotate:5deg}
 @media(max-width:880px){
-  .hero .wrap{grid-template-columns:1fr;padding-bottom:110px;gap:20px}
-  .hero-img{justify-self:center;width:min(74%,420px);margin-top:16px}
-  .sticker{font-size:.78rem}
-  .s1{left:-18%}.s3{left:-22%}.s2{right:-16%}.s4{right:-20%}.s5{left:-8%}.s6{right:-8%}
+  .hero{display:block;min-height:0}
+  .hero-foto{position:relative;width:100%;aspect-ratio:1;max-height:72svh}
+  .hero-foto img{object-position:50% 50%}
+  .hero-foto::after{background:linear-gradient(0deg,var(--navy) 0%,rgba(22,29,79,.6) 18%,rgba(22,29,79,0) 42%),linear-gradient(180deg,rgba(22,29,79,.6) 0%,rgba(22,29,79,0) 20%)}
+  .hero .wrap{padding-top:0;margin-top:-110px;position:relative;padding-bottom:110px}
 }
 
 .onda{display:block;width:100%;height:clamp(44px,7vw,100px);position:absolute;left:0;bottom:-1px;z-index:3}
@@ -175,31 +172,34 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
   .card .add{padding:.6em;font-size:.88rem}
 }
 
-/* coffee */
-.coffee{background:var(--cafe);padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px);overflow:hidden}
-.coffee .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
-.coffee .img{position:relative;justify-self:center;width:min(100%,480px)}
-.coffee .img img{width:100%;aspect-ratio:815/795;object-fit:cover;border-radius:46% 54% 50% 50% / 42% 44% 56% 58%;-webkit-mask-image:radial-gradient(closest-side,#000 84%,transparent 100%);mask-image:radial-gradient(closest-side,#000 84%,transparent 100%)}
-.coffee .sello{position:absolute;right:0;top:2%;width:clamp(100px,13vw,150px);aspect-ratio:1;border-radius:50%;background:var(--oro);color:var(--cafe);display:grid;place-content:center;text-align:center;rotate:12deg;font-weight:800;line-height:1;box-shadow:0 6px 0 #c4901a}
-.coffee .sello small{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;display:block}
-.coffee .sello b{font-size:clamp(1.8rem,3.4vw,2.8rem);letter-spacing:-.04em;white-space:nowrap}
-.coffee h2{font-size:clamp(2.6rem,6.4vw,5.4rem)}
+/* coffee inmersivo: la foto ocupa el lado izquierdo y se funde con el café */
+.coffee{background:#2e1a11;padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px);overflow:hidden;isolation:isolate}
+.coffee-foto{position:absolute;z-index:-1;left:0;top:50%;translate:0 -50%;width:58%;aspect-ratio:1122/864}
+.coffee-foto img{width:100%;height:100%;object-fit:cover}
+.coffee-foto::after{content:"";position:absolute;inset:-1px;background:linear-gradient(270deg,#2e1a11 0%,rgba(46,26,17,.7) 10%,rgba(46,26,17,0) 28%),linear-gradient(180deg,#2e1a11 0%,rgba(46,26,17,0) 16%),linear-gradient(0deg,#2e1a11 0%,rgba(46,26,17,0) 18%)}
+.coffee .wrap{width:100%;display:flex;justify-content:flex-end;min-height:calc(58vw * 864 / 1122 - 120px);align-items:center}
+.coffee-txt{width:min(560px,40vw)}
+.coffee .mini{flex-wrap:nowrap}.coffee .mini button{flex:1;min-width:0}
+.coffee h2{font-size:clamp(2.6rem,6vw,5rem)}
 .coffee h2 .script{display:block;color:var(--turquesa);font-size:.6em;margin-top:.2em;rotate:-3deg;transform-origin:left}
-.coffee p{max-width:40ch;margin-top:18px;opacity:.92}
+.precio-cafe{display:flex;align-items:baseline;gap:.6em;margin-top:22px;max-width:none}
+.precio-cafe b{font-size:clamp(2.4rem,4vw,3.4rem);color:var(--oro);letter-spacing:-.04em;line-height:1}
+.precio-cafe span{font-weight:700;opacity:.85}
+.coffee p{max-width:40ch;margin-top:14px;opacity:.92}
 .coffee .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .mini{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
 .mini button{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:18px;background:rgba(255,255,255,.08);font-weight:800;border:1px solid rgba(255,255,255,.14);transition:background .15s;cursor:pointer;text-align:left}
 .mini button:hover{background:rgba(255,255,255,.16)}
 .mini small{display:block;font-weight:600;font-size:.8rem;opacity:.8}
 .mini img{width:46px;height:64px;border-radius:10px;object-fit:cover}
-.mayor{margin-top:28px;padding:20px 22px;border-radius:var(--r);background:var(--oro);color:var(--tinta);border:3px solid var(--tinta);box-shadow:6px 6px 0 rgba(0,0,0,.35);max-width:520px}
+.mayor{margin-top:22px;padding:18px 20px;border-radius:var(--r);background:var(--oro);color:var(--tinta);border:3px solid var(--tinta);box-shadow:6px 6px 0 rgba(0,0,0,.35);max-width:520px}
 .mayor h3{font-size:1.4rem;letter-spacing:-.01em;line-height:1.1}
 .mayor p{opacity:1;margin:8px 0 16px;max-width:none}
 .visor{border:0;padding:0;background:transparent;max-width:min(92vw,400px);overflow:visible}
 .visor::backdrop{background:rgba(10,12,40,.8)}
 .visor video{width:100%;max-height:86vh;border-radius:24px;background:#000;display:block}
 .visor .cerrar{position:absolute;top:-14px;right:-14px;z-index:2}
-@media(max-width:860px){.coffee .wrap{grid-template-columns:1fr}}
+@media(max-width:860px){.coffee{padding-top:0}.coffee-foto{position:relative;translate:none;top:auto;width:100%}.coffee-txt{width:100%}.coffee .wrap{min-height:0}.coffee .mini{flex-wrap:wrap}.coffee-foto::after{background:linear-gradient(0deg,#2e1a11 0%,rgba(46,26,17,0) 35%),linear-gradient(180deg,#2e1a11 0%,rgba(46,26,17,0) 15%)}.coffee .wrap{margin-top:-60px;position:relative}}
 
 /* como comprar */
 .como{background:var(--navy-2);padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px)}
@@ -212,23 +212,24 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 @media(max-width:900px){.pasos{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.pasos{grid-template-columns:1fr}}
 
-/* nosotros */
+/* nosotros: cabecera en dos columnas, misión y visión en par, políticas en 2x2 */
 .nos{background:var(--crema);color:var(--tinta);padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px)}
-.nos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.nos-cab{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,80px);align-items:end}
 .nos h2 .script{display:block;color:var(--rosa);font-size:.55em;margin-top:.2em;rotate:-2deg;transform-origin:left}
-.nos .intro{margin-top:22px;max-width:44ch;font-size:1.1rem}
-.nos .mv{display:grid;gap:12px;margin-top:26px}
-.nos .mv div{padding:16px 18px;border-radius:20px;background:#fff;border:3px solid var(--tinta)}
-.nos .mv b{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-f)}
-details{border-bottom:2px solid var(--tinta)}
-details:first-of-type{border-top:2px solid var(--tinta)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;font-weight:800;font-size:clamp(1.15rem,1.8vw,1.45rem)}
+.nos .intro{max-width:42ch;font-size:clamp(1.05rem,1.4vw,1.2rem);padding-bottom:.6em}
+.nos .mv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);margin-top:clamp(40px,5vw,64px)}
+.nos .mv div{padding:22px 24px;border-radius:var(--r);background:#fff;border:3px solid var(--tinta);box-shadow:5px 5px 0 var(--tinta);font-size:1.05rem}
+.nos .mv b{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-f);margin-bottom:6px}
+.pol-tit{font-size:clamp(1.5rem,2.4vw,2rem);letter-spacing:-.01em;margin-top:clamp(48px,6vw,80px)}
+.pol{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);margin-top:18px;align-items:start}
+.pol details{background:#fff;border:2px solid var(--tinta);border-radius:20px;padding:0 22px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-weight:800;font-size:clamp(1.05rem,1.5vw,1.25rem)}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.6em;line-height:1;transition:rotate .2s}
+summary::after{content:"+";font-size:1.6em;line-height:1;transition:rotate .2s;color:var(--rosa-f)}
 details[open] summary::after{rotate:45deg}
-details p{padding:0 0 20px;max-width:60ch}
+details p{padding:0 0 18px;max-width:60ch}
 details p+p{margin-top:-8px}
-@media(max-width:860px){.nos .wrap{grid-template-columns:1fr}}
+@media(max-width:860px){.nos-cab,.nos .mv,.pol{grid-template-columns:1fr}}
 
 /* footer */
 .fin{background:var(--navy);padding:clamp(90px,11vw,150px) 0 50px;text-align:center}
@@ -279,7 +280,7 @@ details p+p{margin-top:-8px}
 .rev.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rev{opacity:1;transform:none;transition:none}
-  .hero-img img,.marquee div{animation:none}.cajon,.velo{transition:none}
+  .marquee div{animation:none}.cajon,.velo{transition:none}
 }
 </style>
 </head>
@@ -305,8 +306,12 @@ details p+p{margin-top:-8px}
 
 <main>
 <section class="hero seccion" id="inicio">
+  <picture class="hero-foto">
+    <source media="(max-width:880px)" srcset="assets/hero-panda-movil.jpg" width="760" height="760">
+    <img src="assets/hero-panda.jpg" width="1254" height="792" fetchpriority="high" alt="Pandy, el panda de Pandy Store, sonríe con su taza de café en un balcón al atardecer">
+  </picture>
   <div class="wrap">
-    <div>
+    <div class="hero-txt">
       <div class="hw">
         <h1><span>Pandy</span><span class="b">Store</span></h1>
         <p class="script a">¡está súper!</p>
@@ -316,16 +321,15 @@ details p+p{margin-top:-8px}
         <a class="btn btn-rosa" href="#tienda"><svg><use href="#bolsa"/></svg>Ver la tienda</a>
         <a class="btn btn-linea" href="#como">Cómo comprar</a>
       </div>
+      <ul class="hero-lineas" aria-label="Líneas de la tienda">
+        <li><a href="#tienda" data-ir="pandy-fashion"><img src="assets/img/pexels-cottonbro-4066293-600x381.jpg" alt="">Moda</a></li>
+        <li><a href="#tienda" data-ir="pandy-coffe-room"><img src="assets/img/pexels-shkrabaanthony-7175978-600x400.jpg" alt="">Café</a></li>
+        <li><a href="#tienda" data-ir="pandy-candy"><img src="assets/img/pexels-feelartfeelant-1028704-600x400.jpg" alt="">Repostería</a></li>
+        <li><a href="#tienda" data-ir="pandy-snacks"><img src="assets/img/pexels-mikhail-nilov-7676078-600x338.jpg" alt="">Snacks</a></li>
+        <li><a href="#tienda" data-ir="pandy-glow-up"><img src="assets/img/pexels-mart-production-7290709-600x400.jpg" alt="">Belleza</a></li>
+        <li><a href="#tienda" data-ir="pandy-creations"><img src="assets/img/pexels-helenalopes-3867000-600x400.jpg" alt="">Regalos</a></li>
+      </ul>
       <ul class="datos"><li>Coordinas el pago por WhatsApp</li><li>Envíos a toda Bolivia</li><li>Desde La Paz</li></ul>
-    </div>
-    <div class="hero-img">
-      <img src="assets/panda-tarde.jpg" width="840" height="725" alt="Pandy, el panda de Pandy Store, tomando café en su taza">
-      <a class="sticker s1" href="#tienda" data-ir="pandy-fashion"><img src="assets/img/pexels-cottonbro-4066293-600x381.jpg" alt="">Moda</a>
-      <a class="sticker s2" href="#tienda" data-ir="pandy-coffe-room"><img src="assets/img/pexels-shkrabaanthony-7175978-600x400.jpg" alt="">Café</a>
-      <a class="sticker s3" href="#tienda" data-ir="pandy-candy"><img src="assets/img/pexels-feelartfeelant-1028704-600x400.jpg" alt="">Repostería</a>
-      <a class="sticker s4" href="#tienda" data-ir="pandy-glow-up"><img src="assets/img/pexels-mart-production-7290709-600x400.jpg" alt="">Belleza</a>
-      <a class="sticker s5" href="#tienda" data-ir="pandy-snacks"><img src="assets/img/pexels-mikhail-nilov-7676078-600x338.jpg" alt="">Snacks</a>
-      <a class="sticker s6" href="#tienda" data-ir="pandy-creations"><img src="assets/img/pexels-helenalopes-3867000-600x400.jpg" alt="">Regalos</a>
     </div>
   </div>
   <svg class="onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#ec3a7c" d="M0 60C180 120 360 0 540 40S900 120 1080 60 1320 0 1440 50V120H0Z"/></svg>
@@ -351,19 +355,17 @@ details p+p{margin-top:-8px}
     <div class="grid" id="grid"></div>
     <p class="vacio" id="vacio">No encontramos eso. Escríbenos y lo buscamos por ti.</p>
   </div>
-  <svg class="onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#3b2218" d="M0 70C200 10 380 120 600 70S960 0 1160 60 1360 100 1440 60V120H0Z"/></svg>
+  <svg class="onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#2e1a11" d="M0 70C200 10 380 120 600 70S960 0 1160 60 1360 100 1440 60V120H0Z"/></svg>
 </section>
 
 <section class="coffee seccion" id="coffee">
+  <div class="coffee-foto"><img src="assets/cafe-panda.jpg" width="1122" height="864" loading="lazy" alt="Pandy abraza la bolsa de Café Estracto de 250 g junto a una taza humeante y granos de café"></div>
   <div class="wrap">
-    <div class="img rev">
-      <img src="assets/panda-cafe.jpg" width="815" height="795" loading="lazy" alt="Pandy con la bolsa de Café Estracto de 250 g y una taza de café">
-      <div class="sello"><div><small>250 g</small><b>Bs 25</b></div></div>
-    </div>
-    <div class="rev">
+    <div class="coffee-txt rev">
       <span class="kicker" style="color:var(--turquesa)">Pandy Coffee Room</span>
       <h2 style="margin-top:.4em">Café Estracto<span class="script">siempre es hora de un café</span></h2>
-      <p>Nuestro café de la casa: bolsa de 250 g a solo Bs 25. Frío o caliente, como más te guste. También tenemos café en grano, molido, en sobre, de especialidad y accesorios.</p>
+      <p class="precio-cafe"><b>Bs 25</b><span>bolsa de 250 g</span></p>
+      <p>Nuestro café de la casa. Frío o caliente, como más te guste. También tenemos café en grano, molido, en sobre, de especialidad y accesorios.</p>
       <div class="acciones">
         <button class="btn btn-oro" type="button" data-add-cafe><svg><use href="#bolsa"/></svg>Agregar Café Estracto</button>
         <a class="btn btn-linea" href="#tienda" data-ir="pandy-coffe-room">Ver todo el café</a>
@@ -403,17 +405,20 @@ details p+p{margin-top:-8px}
 
 <section class="nos seccion" id="nosotros">
   <div class="wrap">
-    <div class="rev">
-      <span class="kicker">Nosotros</span>
-      <h2 style="margin-top:.4em">Mucho más que una tienda<span class="script">creatividad, calidad y variedad</span></h2>
-      <p class="intro">Desde ropa de tendencia hasta regalos personalizados, café de especialidad y snacks deliciosos. Queremos que cada compra sea fácil, cercana y especial.</p>
-      <div class="mv">
-        <div><b>Misión</b>Ofrecer productos que acompañan cada momento, con compras fáciles, cercanas y de calidad en todo el país.</div>
-        <div><b>Visión</b>Ser la tienda en línea favorita de La Paz por su variedad, creatividad y atención cercana.</div>
+    <div class="nos-cab rev">
+      <div>
+        <span class="kicker">Nosotros</span>
+        <h2 style="margin-top:.4em">Mucho más que una tienda<span class="script">creatividad, calidad y variedad</span></h2>
       </div>
+      <p class="intro">Desde ropa de tendencia hasta regalos personalizados, café de especialidad y snacks deliciosos. Queremos que cada compra sea fácil, cercana y especial.</p>
     </div>
-    <div class="rev">
-      <details open><summary>Envíos</summary><p>Hacemos envíos a toda Bolivia con servicios de transporte externos. El tiempo de entrega varía según el destino y el operador.</p></details>
+    <div class="mv rev">
+      <div><b>Misión</b>Ofrecer productos que acompañan cada momento, con compras fáciles, cercanas y de calidad en todo el país.</div>
+      <div><b>Visión</b>Ser la tienda en línea favorita de La Paz por su variedad, creatividad y atención cercana.</div>
+    </div>
+    <h3 class="pol-tit rev">Políticas de compra</h3>
+    <div class="pol rev">
+      <details><summary>Envíos</summary><p>Hacemos envíos a toda Bolivia con servicios de transporte externos. El tiempo de entrega varía según el destino y el operador.</p></details>
       <details><summary>Cambios y devoluciones</summary><p>No aceptamos devoluciones. Si un artículo llega con un defecto de fabricación atribuible a Pandy Store, sobre todo en personalizados y creaciones propias, evaluamos un cambio.</p><p>Escríbenos por WhatsApp con fotos o video del defecto dentro de las 24 horas después de la entrega.</p></details>
       <details><summary>Daños en el transporte</summary><p>Pandy Store no se responsabiliza por daños durante el transporte que no se deban al proceso de producción o despacho.</p></details>
       <details><summary>Términos y condiciones</summary><p>Al comprar aceptas usar bien la plataforma, dar información verdadera y cumplir con los procesos de pago y entrega. Podemos actualizar estos términos y avisaremos de los cambios importantes.</p></details>
