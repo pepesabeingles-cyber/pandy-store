@@ -7,20 +7,31 @@
 <meta name="description" content="Pandy Store: moda, regalos personalizados, café, snacks, repostería y belleza. Arma tu pedido y coordina el pago por WhatsApp. Envíos a toda Bolivia.">
 <meta property="og:title" content="Pandy Store | Está súper">
 <meta property="og:description" content="Arma tu pedido y coordina el pago por WhatsApp. Envíos a toda Bolivia.">
-<meta property="og:image" content="assets/panda-tarde.jpg">
-<link rel="icon" href="assets/img/pandy_store__1_-removebg-preview.png">
+<!-- Al conectar pandystorebo.com, cambiar esta dirección base en og:url y og:image -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pepesabeingles-cyber.github.io/pandy-store/">
+<meta property="og:image" content="https://pepesabeingles-cyber.github.io/pandy-store/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_BO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161d4f">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icono-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#161d4f;--navy-2:#222b6e;--rosa:#ec3a7c;--rosa-2:#ff8fb3;--crema:#fff5e8;--oro:#ffc93c;
+  --navy:#161d4f;--navy-2:#222b6e;--rosa:#ec3a7c;--rosa-f:#d6185f;--rosa-2:#ff8fb3;--crema:#fff5e8;--oro:#ffc93c;
   --turquesa:#4fd1c5;--lila:#c9a7ff;--azul:#2f4bd8;--cafe:#3b2218;--tinta:#161d4f;
   --r:26px;--gut:clamp(16px,4vw,56px);
   --disp:"Bricolage Grotesque",system-ui,sans-serif;--mano:"Caveat Brush","Segoe Print",cursive;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+[id]{scroll-margin-top:92px}
 body{font-family:var(--disp);font-weight:500;background:var(--navy);color:var(--crema);line-height:1.5;font-size:clamp(1rem,.95rem + .3vw,1.15rem)}
 body.lock{overflow:hidden}
 img,video{display:block;max-width:100%}
@@ -35,7 +46,7 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:.9em 1.45em;border-radius:99px;font-weight:700;text-decoration:none;font-size:1rem;border:2px solid transparent;transition:transform .16s cubic-bezier(.2,.8,.3,1),box-shadow .16s,background .16s;cursor:pointer;white-space:nowrap}
 .btn svg{width:1.25em;height:1.25em;flex:none}
-.btn-rosa{background:var(--rosa);color:#fff;box-shadow:0 5px 0 #a8205a}
+.btn-rosa{background:var(--rosa-f);color:#fff;box-shadow:0 5px 0 #a8205a}
 .btn-rosa:hover{transform:translateY(-2px);box-shadow:0 7px 0 #a8205a}
 .btn-rosa:active{transform:translateY(3px);box-shadow:0 2px 0 #a8205a}
 .btn-oro{background:var(--oro);color:var(--tinta);box-shadow:0 5px 0 #c4901a}
@@ -50,7 +61,8 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 
 /* nav */
 .nav{position:fixed;z-index:50;top:12px;left:50%;translate:-50% 0;width:min(1160px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 14px;border-radius:99px;background:rgba(22,29,79,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,245,232,.14)}
-.nav .marca img{height:58px;width:auto;margin:-6px 0;transform:scale(1.25);transform-origin:left center}
+.nav .marca{display:block;line-height:0}
+.nav .marca img{height:42px;width:auto}
 .nav ul{display:flex;gap:clamp(14px,2.4vw,30px);list-style:none;padding:0}
 .nav ul a{text-decoration:none;font-weight:700;font-size:.95rem;opacity:.85}
 .nav ul a:hover{opacity:1;color:var(--rosa-2)}
@@ -59,7 +71,7 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 .carro-btn.pop{animation:pop .4s cubic-bezier(.2,.8,.3,1.4)}
 @keyframes pop{40%{transform:scale(1.12)}}
 @media(max-width:820px){.nav ul{display:none}}
-@media(max-width:420px){.carro-btn .t{display:none}.nav .marca img{transform:scale(1.1)}}
+@media(max-width:420px){.carro-btn .t{display:none}.nav .marca img{height:36px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding-top:104px;background:radial-gradient(55% 50% at 80% 50%,#3a3f9a 0%,transparent 70%),var(--navy)}
@@ -76,17 +88,20 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 .hero-img{position:relative;justify-self:end;width:min(100%,600px);aspect-ratio:1}
 .hero-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--rosa);box-shadow:0 0 0 10px rgba(236,58,124,.18);animation:flota 7s ease-in-out infinite}
 @keyframes flota{50%{transform:translateY(-12px) rotate(.8deg)}}
-.sticker{position:absolute;z-index:2;padding:.45em .95em;border-radius:99px;font-weight:800;font-size:clamp(.85rem,1.3vw,1.05rem);border:3px solid var(--tinta);box-shadow:0 4px 0 var(--tinta);white-space:nowrap;text-decoration:none;color:var(--tinta);transition:transform .2s}
-.sticker:hover{transform:scale(1.08) rotate(0)!important}
-.s1{left:-6%;top:12%;background:var(--oro);rotate:-10deg}
-.s2{right:-2%;top:4%;background:var(--turquesa);rotate:8deg}
-.s3{left:-9%;bottom:24%;background:var(--rosa-2);rotate:6deg}
-.s4{right:-6%;bottom:16%;background:var(--lila);rotate:-7deg}
-.s5{left:30%;bottom:-4%;background:#fff;rotate:-3deg}
+.sticker{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:.45em;padding:.28em .95em .28em .28em;border-radius:99px;font-weight:800;font-size:clamp(.85rem,1.3vw,1.05rem);border:3px solid var(--tinta);box-shadow:0 4px 0 var(--tinta);white-space:nowrap;text-decoration:none;color:var(--tinta);transition:transform .2s}
+.sticker:hover{transform:scale(1.08)}
+.sticker img{width:2.3em;height:2.3em;border-radius:50%;object-fit:cover;border:2px solid var(--tinta);flex:none}
+.s1{left:-8%;top:8%;background:var(--oro);rotate:-10deg}
+.s2{right:-4%;top:2%;background:var(--turquesa);rotate:8deg}
+.s3{left:-12%;top:46%;background:var(--rosa-2);rotate:6deg}
+.s4{right:-8%;top:44%;background:var(--lila);rotate:-7deg}
+.s5{left:2%;bottom:2%;background:#fff;rotate:-4deg}
+.s6{right:2%;bottom:0;background:var(--oro);rotate:5deg}
 @media(max-width:880px){
   .hero .wrap{grid-template-columns:1fr;padding-bottom:110px;gap:20px}
-  .hero-img{justify-self:center;width:min(78%,420px);margin-top:16px}
-  .s1{left:-12%}.s3{left:-16%}.s2{right:-10%}.s4{right:-14%}
+  .hero-img{justify-self:center;width:min(74%,420px);margin-top:16px}
+  .sticker{font-size:.78rem}
+  .s1{left:-18%}.s3{left:-22%}.s2{right:-16%}.s4{right:-20%}.s5{left:-8%}.s6{right:-8%}
 }
 
 .onda{display:block;width:100%;height:clamp(44px,7vw,100px);position:absolute;left:0;bottom:-1px;z-index:3}
@@ -108,8 +123,8 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 .tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--c) 92%,#000) 92%)}
 .tile:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--tinta)}
 .tile:hover img{transform:scale(1.06)}
-.tile h3{font-size:clamp(1.5rem,2.6vw,2.2rem);color:var(--tc,#fff)}
-.tile p{font-weight:700;font-size:.9rem;color:var(--tc,#fff);opacity:.92;margin-top:4px}
+.tile .t3{display:block;font-weight:800;line-height:.95;letter-spacing:-.025em;font-size:clamp(1.5rem,2.6vw,2.2rem);color:var(--tc,#fff)}
+.tile .d{display:block;font-weight:700;font-size:.9rem;color:var(--tc,#fff);opacity:.92;margin-top:4px}
 .tile .n{position:absolute;top:14px;right:14px;background:#fff;color:var(--tinta);border:2px solid var(--tinta);border-radius:99px;padding:.15em .7em;font-weight:800;font-size:.8rem}
 @media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.tiles{grid-template-columns:1fr}.tile{min-height:170px}}
@@ -144,6 +159,21 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 .card .add{flex:1;padding:.6em .9em;font-size:.92rem;box-shadow:0 4px 0 #a8205a}
 .card .add.ok{background:var(--turquesa);color:var(--tinta);box-shadow:0 4px 0 #2a9a90}
 .vacio{padding:40px 0;text-align:center;font-weight:700;display:none}
+@media(max-width:620px){
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card{border-width:2px;border-radius:18px;box-shadow:3px 3px 0 var(--tinta)}
+  .card .ph{aspect-ratio:1}
+  .card .tag{left:6px;top:6px;font-size:.66rem;padding:.15em .55em}
+  .card .bd{padding:10px;gap:8px}
+  .card h3{font-size:.98rem}
+  .card .precio{font-size:.95rem}.card .precio.q{font-size:.78rem}
+  .card .ops{flex-direction:column;gap:6px}
+  .card select{font-size:.82rem;padding:.4em .5em;border-radius:10px}
+  .card .pie{flex-direction:column;gap:8px}
+  .card .qty{justify-content:space-between}
+  .card .qty button{width:40px;height:36px}
+  .card .add{padding:.6em;font-size:.88rem}
+}
 
 /* coffee */
 .coffee{background:var(--cafe);padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px);overflow:hidden}
@@ -158,22 +188,18 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 .coffee p{max-width:40ch;margin-top:18px;opacity:.92}
 .coffee .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .mini{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-.mini a{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.14);transition:background .15s}
-.mini a:hover{background:rgba(255,255,255,.16)}
-.mini img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.mini button{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:18px;background:rgba(255,255,255,.08);font-weight:800;border:1px solid rgba(255,255,255,.14);transition:background .15s;cursor:pointer;text-align:left}
+.mini button:hover{background:rgba(255,255,255,.16)}
+.mini small{display:block;font-weight:600;font-size:.8rem;opacity:.8}
+.mini img{width:46px;height:64px;border-radius:10px;object-fit:cover}
+.mayor{margin-top:28px;padding:20px 22px;border-radius:var(--r);background:var(--oro);color:var(--tinta);border:3px solid var(--tinta);box-shadow:6px 6px 0 rgba(0,0,0,.35);max-width:520px}
+.mayor h3{font-size:1.4rem;letter-spacing:-.01em;line-height:1.1}
+.mayor p{opacity:1;margin:8px 0 16px;max-width:none}
+.visor{border:0;padding:0;background:transparent;max-width:min(92vw,400px);overflow:visible}
+.visor::backdrop{background:rgba(10,12,40,.8)}
+.visor video{width:100%;max-height:86vh;border-radius:24px;background:#000;display:block}
+.visor .cerrar{position:absolute;top:-14px;right:-14px;z-index:2}
 @media(max-width:860px){.coffee .wrap{grid-template-columns:1fr}}
-
-/* negocio */
-.neg{background:var(--oro);color:var(--tinta);padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px);overflow:hidden}
-.neg .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:center}
-.neg h2{font-size:clamp(2.6rem,6.4vw,5.4rem)}
-.neg h2 em{font-style:normal;background:var(--navy);color:#fff;padding:0 .16em;border-radius:.2em;display:inline-block;rotate:-2deg}
-.neg .ideal{font-family:var(--mano);font-size:clamp(1.5rem,2.8vw,2.2rem);color:var(--rosa);margin-top:.5em;rotate:-1.5deg;display:block}
-.ben{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 30px;max-width:520px}
-.ben div{background:var(--crema);border:3px solid var(--tinta);border-radius:20px;padding:14px 16px;font-weight:800;line-height:1.15;box-shadow:5px 5px 0 var(--tinta)}
-.movil{position:relative;justify-self:center;width:min(74vw,320px);aspect-ratio:9/16;border-radius:40px;border:8px solid var(--tinta);background:var(--tinta);box-shadow:0 24px 0 rgba(22,29,79,.25);overflow:hidden;rotate:-2.5deg}
-.movil video{width:100%;height:100%;object-fit:cover}
-@media(max-width:860px){.neg .wrap{grid-template-columns:1fr}}
 
 /* como comprar */
 .como{background:var(--navy-2);padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px)}
@@ -193,7 +219,7 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 .nos .intro{margin-top:22px;max-width:44ch;font-size:1.1rem}
 .nos .mv{display:grid;gap:12px;margin-top:26px}
 .nos .mv div{padding:16px 18px;border-radius:20px;background:#fff;border:3px solid var(--tinta)}
-.nos .mv b{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa)}
+.nos .mv b{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-f)}
 details{border-bottom:2px solid var(--tinta)}
 details:first-of-type{border-top:2px solid var(--tinta)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;font-weight:800;font-size:clamp(1.15rem,1.8vw,1.45rem)}
@@ -213,7 +239,7 @@ details p+p{margin-top:-8px}
 .redes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .redes a{padding:.55em 1.1em;border-radius:99px;border:2px solid rgba(255,245,232,.35);text-decoration:none;font-weight:700;font-size:.92rem}
 .redes a:hover{border-color:var(--rosa-2);color:var(--rosa-2)}
-.pie{max-width:1320px;margin:70px auto 0;padding:22px var(--gut) 0;border-top:1px solid rgba(255,245,232,.18);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.86rem;opacity:.75;text-align:left}
+.pie-fin{max-width:1320px;margin:70px auto 0;padding:22px var(--gut) 0;border-top:1px solid rgba(255,245,232,.18);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.86rem;opacity:.75;text-align:left}
 
 /* carrito */
 .velo{position:fixed;inset:0;z-index:70;background:rgba(10,12,40,.55);opacity:0;pointer-events:none;transition:opacity .3s}
@@ -266,7 +292,7 @@ details p+p{margin-top:-8px}
 </svg>
 
 <header class="nav">
-  <a class="marca" href="#inicio" aria-label="Pandy Store, inicio"><img src="assets/img/pandy_store__1_-removebg-preview.png" alt="Pandy Store, está súper" width="82" height="46"></a>
+  <a class="marca" href="#inicio" aria-label="Pandy Store, inicio"><img src="assets/img/logo.png" alt="Pandy Store, está súper" width="132" height="42"></a>
   <ul>
     <li><a href="#lineas">Líneas</a></li>
     <li><a href="#tienda">Tienda</a></li>
@@ -290,15 +316,16 @@ details p+p{margin-top:-8px}
         <a class="btn btn-rosa" href="#tienda"><svg><use href="#bolsa"/></svg>Ver la tienda</a>
         <a class="btn btn-linea" href="#como">Cómo comprar</a>
       </div>
-      <ul class="datos"><li>Pagas por WhatsApp</li><li>Envíos a toda Bolivia</li><li>Desde La Paz</li></ul>
+      <ul class="datos"><li>Coordinas el pago por WhatsApp</li><li>Envíos a toda Bolivia</li><li>Desde La Paz</li></ul>
     </div>
     <div class="hero-img">
       <img src="assets/panda-tarde.jpg" width="840" height="725" alt="Pandy, el panda de Pandy Store, tomando café en su taza">
-      <a class="sticker s1" href="#tienda" data-ir="pandy-fashion">Moda</a>
-      <a class="sticker s2" href="#tienda" data-ir="pandy-coffe-room">Café</a>
-      <a class="sticker s3" href="#tienda" data-ir="pandy-candy">Repostería</a>
-      <a class="sticker s4" href="#tienda" data-ir="pandy-glow-up">Belleza</a>
-      <a class="sticker s5" href="#tienda" data-ir="pandy-snacks">Snacks</a>
+      <a class="sticker s1" href="#tienda" data-ir="pandy-fashion"><img src="assets/img/pexels-cottonbro-4066293-600x381.jpg" alt="">Moda</a>
+      <a class="sticker s2" href="#tienda" data-ir="pandy-coffe-room"><img src="assets/img/pexels-shkrabaanthony-7175978-600x400.jpg" alt="">Café</a>
+      <a class="sticker s3" href="#tienda" data-ir="pandy-candy"><img src="assets/img/pexels-feelartfeelant-1028704-600x400.jpg" alt="">Repostería</a>
+      <a class="sticker s4" href="#tienda" data-ir="pandy-glow-up"><img src="assets/img/pexels-mart-production-7290709-600x400.jpg" alt="">Belleza</a>
+      <a class="sticker s5" href="#tienda" data-ir="pandy-snacks"><img src="assets/img/pexels-mikhail-nilov-7676078-600x338.jpg" alt="">Snacks</a>
+      <a class="sticker s6" href="#tienda" data-ir="pandy-creations"><img src="assets/img/pexels-helenalopes-3867000-600x400.jpg" alt="">Regalos</a>
     </div>
   </div>
   <svg class="onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#ec3a7c" d="M0 60C180 120 360 0 540 40S900 120 1080 60 1320 0 1440 50V120H0Z"/></svg>
@@ -342,27 +369,23 @@ details p+p{margin-top:-8px}
         <a class="btn btn-linea" href="#tienda" data-ir="pandy-coffe-room">Ver todo el café</a>
       </div>
       <div class="mini">
-        <a href="#tienda" data-ir="pandy-coffe-room"><img src="assets/frio-caliente.jpg" alt="" loading="lazy">¿Frío o caliente?</a>
-        <a href="assets/momentos.mp4" target="_blank" rel="noopener"><img src="assets/momentos.jpg" alt="" loading="lazy">Los mejores momentos se comparten</a>
+        <button type="button" data-video="assets/momentos.mp4" data-poster="assets/momentos.jpg" data-titulo="Los mejores momentos se comparten"><img src="assets/momentos.jpg" alt="" loading="lazy"><span>Ver video<small>Los mejores momentos se comparten</small></span></button>
+        <button type="button" data-video="assets/negocio.mp4" data-poster="assets/negocio.jpg" data-titulo="Vende Café Estracto en tu negocio"><img src="assets/negocio.jpg" alt="" loading="lazy"><span>Ver video<small>Café Estracto para tu negocio</small></span></button>
+      </div>
+      <div class="mayor">
+        <h3>¿Tienes una tienda o minimarket?</h3>
+        <p>Vende Café Estracto en tu negocio: producto de alta rotación y suministro constante.</p>
+        <a class="btn btn-wa" href="https://wa.me/59177542873?text=Hola%20Pandy%20Store%2C%20tengo%20un%20negocio%20y%20quiero%20vender%20Caf%C3%A9%20Estracto"><svg><use href="#wa"/></svg>Quiero precio por mayor</a>
       </div>
     </div>
   </div>
-  <svg class="onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffc93c" d="M0 40C160 100 340 100 520 50S900 0 1100 60 1340 110 1440 40V120H0Z"/></svg>
-</section>
-
-<section class="neg seccion" id="negocio">
-  <div class="wrap">
-    <div class="rev">
-      <span class="kicker">Para tiendas y mayoristas</span>
-      <h2 style="margin-top:.4em">Vende <em>Café Estracto</em> en tu negocio</h2>
-      <span class="ideal">Ideal para tiendas, minimarkets, supermercados y más.</span>
-      <div class="ben"><div>Excelente calidad</div><div>Producto de alta rotación</div><div>Aumenta tus ventas</div><div>Suministro constante</div></div>
-      <a class="btn btn-wa" href="https://wa.me/59177542873?text=Hola%20Pandy%20Store%2C%20tengo%20un%20negocio%20y%20quiero%20vender%20Caf%C3%A9%20Estracto" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero precio por mayor</a>
-    </div>
-    <div class="movil rev"><video src="assets/negocio.mp4" poster="assets/negocio.jpg" muted loop playsinline preload="none" data-auto aria-label="Video: Pandy ofrece Café Estracto para tu negocio"></video></div>
-  </div>
   <svg class="onda" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#222b6e" d="M0 80C220 10 420 110 640 60S1000 10 1200 70 1380 90 1440 50V120H0Z"/></svg>
 </section>
+
+<dialog class="visor" id="visor" aria-label="Video">
+  <button class="cerrar" type="button" data-cerrar-visor aria-label="Cerrar video">&times;</button>
+  <video id="visor-video" controls playsinline></video>
+</dialog>
 
 <section class="como seccion" id="como">
   <div class="wrap">
@@ -401,12 +424,12 @@ details p+p{margin-top:-8px}
 </main>
 
 <footer class="fin">
-  <img class="logo" src="assets/img/pandy_store__1_-removebg-preview.png" alt="Pandy Store, está súper" loading="lazy" width="340" height="191">
+  <img class="logo" src="assets/img/logo.png" alt="Pandy Store, está súper" loading="lazy" width="583" height="185">
   <div class="wrap">
     <h2>¿Qué se te antoja<span class="script">hoy?</span></h2>
     <div class="acciones">
       <a class="btn btn-rosa" href="#tienda"><svg><use href="#bolsa"/></svg>Armar mi pedido</a>
-      <a class="btn btn-wa" href="https://wa.me/59177542873?text=Hola%20Pandy%20Store" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>+591 77542873</a>
+      <a class="btn btn-wa" href="https://wa.me/59177542873?text=Hola%20Pandy%20Store"><svg><use href="#wa"/></svg>+591 77542873</a>
     </div>
     <div class="redes">
       <a href="https://www.tiktok.com/@pandystore_estasuper" target="_blank" rel="noopener">TikTok</a>
@@ -414,11 +437,11 @@ details p+p{margin-top:-8px}
       <a href="mailto:pandystoreof@gmail.com">pandystoreof@gmail.com</a>
     </div>
   </div>
-  <div class="pie"><p>Pandy Store, La Paz, Bolivia. Envíos a todo el país.</p><p>&copy; 2026 Pandy Store</p></div>
+  <div class="pie-fin"><p>Pandy Store, La Paz, Bolivia. Envíos a todo el país.</p><p>&copy; 2026 Pandy Store</p></div>
 </footer>
 
 <div class="velo" data-cerrar></div>
-<aside class="cajon" id="cajon" aria-label="Mi pedido" aria-hidden="true">
+<aside class="cajon" id="cajon" role="dialog" aria-modal="true" aria-label="Mi pedido" inert>
   <header><h2>Mi pedido</h2><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button></header>
   <div class="cuerpo">
     <div id="items"></div>
@@ -437,7 +460,7 @@ details p+p{margin-top:-8px}
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<a class="wa" href="https://wa.me/59177542873?text=Hola%20Pandy%20Store" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
+<a class="wa" href="https://wa.me/59177542873?text=Hola%20Pandy%20Store" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
 (function(){
@@ -446,7 +469,7 @@ var UP='assets/img/';
 var LINEAS=[
  {id:'pandy-fashion',n:'Pandy Fashion',d:'Ropa y accesorios',c:'#2f4bd8',img:'pexels-ron-lach-8386646-1024x683.jpg'},
  {id:'pandy-coffe-room',n:'Pandy Coffee Room',d:'Café y accesorios',c:'#3b2218',img:'pexels-chevanon-302899-scaled.jpg'},
- {id:'pandy-candy',n:'Pandy Candy',d:'Tortas y repostería',c:'#ec3a7c',img:'pexels-igor-ovsyannykov-56123-205961-1024x683.jpg'},
+ {id:'pandy-candy',n:'Pandy Candy',d:'Tortas y repostería',c:'#d6185f',img:'pexels-igor-ovsyannykov-56123-205961-1024x683.jpg'},
  {id:'pandy-snacks',n:'Pandy Snacks',d:'Pipocas, papas y más',c:'#ffc93c',tc:'#161d4f',img:'pexels-thatguycraig000-1582482-scaled.jpg'},
  {id:'pandy-glow-up',n:'Pandy Glow Up',d:'Belleza y cuidado',c:'#c9a7ff',tc:'#161d4f',img:'pexels-zhugewala-605070-2113855-1024x683.jpg'},
  {id:'pandy-creations',n:'Pandy Creations',d:'Regalos personalizados',c:'#4fd1c5',tc:'#161d4f',img:'pexels-brett-sayles-3493047-scaled.jpg'}
@@ -454,7 +477,7 @@ var LINEAS=[
 var CL=['Azul','Negro','Rojo','Verde'];
 var P=[
  {id:'estracto',n:'Café Estracto 250 g',l:'pandy-coffe-room',img:'assets/bolsa.jpg',local:1,p:25},
- {id:'cafe-especialidad',n:'Café de especialidad',l:'pandy-coffe-room',img:'pexels-chevanon-333523-678x1024.jpg'},
+ {id:'cafe-especialidad',n:'Café de especialidad',l:'pandy-coffe-room',img:'pexels-chevanon-302899-scaled.jpg'},
  {id:'cafe-grano',n:'Café en grano',l:'pandy-coffe-room',img:'pexels-shkrabaanthony-7175978-600x400.jpg'},
  {id:'cafe-molido',n:'Café molido o filtrado',l:'pandy-coffe-room',img:'pexels-chevanon-333523-678x1024.jpg'},
  {id:'cafe-sobre',n:'Café en sobre',l:'pandy-coffe-room',img:'pexels-caleb-wood-229552-3653799-600x400.jpg'},
@@ -490,13 +513,15 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function $(s,c){return (c||document).querySelector(s)}
 
 /* marquee */
-var mq=LINEAS.map(function(l){return '<span>'+l.n+'</span><i>●</i>'}).join('')+'<span>Envíos a toda Bolivia</span><i>●</i><span>Pagas por WhatsApp</span><i>●</i>';
-$('#mq').innerHTML=mq+mq+mq;
+var mq=LINEAS.map(function(l){return '<span>'+l.n+'</span><i>●</i>'}).join('')+'<span>Envíos a toda Bolivia</span><i>●</i><span>Pedidos por WhatsApp</span><i>●</i>';
+/* dos copias exactas: la animación corre -50% y el corte no se nota */
+mq=mq+mq; /* cada copia más ancha que una pantalla grande */
+$('#mq').innerHTML=mq+mq;
 
 /* tiles */
 $('#tiles').innerHTML=LINEAS.map(function(l){
   var n=P.filter(function(p){return p.l===l.id}).length;
-  return '<button class="tile rev" type="button" data-ir="'+l.id+'" style="--c:'+l.c+(l.tc?';--tc:'+l.tc:'')+'"><img src="'+UP+l.img+'" alt="" loading="lazy"><span class="n">'+n+' productos</span><h3>'+l.n+'</h3><p>'+l.d+'</p></button>';
+  return '<button class="tile rev" type="button" data-ir="'+l.id+'" style="--c:'+l.c+(l.tc?';--tc:'+l.tc:'')+'"><img src="'+UP+l.img+'" alt="" loading="lazy"><span class="n">'+n+' productos</span><span class="t3">'+l.n+'</span><span class="d">'+l.d+'</span></button>';
 }).join('');
 
 /* catalogo */
@@ -510,8 +535,10 @@ $('#grid').innerHTML=P.map(function(p){
    '<div class="bd"><h3>'+esc(p.n)+'</h3>'+(p.p?'<p class="precio">Bs '+p.p+'</p>':'<p class="precio q">Precio a consultar</p>')+ops+
    '<div class="pie"><div class="qty"><button type="button" data-q="-1" aria-label="Menos">&minus;</button><span>1</span><button type="button" data-q="1" aria-label="Más">+</button></div><button class="btn btn-rosa add" type="button">Agregar</button></div></div></article>';
 }).join('');
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+document.querySelectorAll('.card').forEach(function(c){c.dataset.txt=norm(c.dataset.txt)});
 function aplicar(){
-  var q=$('#q').value.trim().toLowerCase(),n=0;
+  var q=norm($('#q').value.trim()),n=0;
   document.querySelectorAll('.card').forEach(function(c){
     var ok=(filtro==='todo'||c.dataset.l===filtro)&&(!q||c.dataset.txt.indexOf(q)>-1);
     c.style.display=ok?'':'none';if(ok)n++;
@@ -542,7 +569,7 @@ $('[data-add-cafe]').addEventListener('click',function(){agregar('estracto',{},1
 /* carrito */
 var KEY='pandy-pedido',C=[];
 try{C=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){C=[]}
-C=C.filter(function(i){return byP[i.id]});
+C=(Array.isArray(C)?C:[]).filter(function(i){return i&&byP[i.id]&&i.q>0&&typeof i.op==='object'}).map(function(i){i.q=Math.min(99,Math.floor(i.q));return i});
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}}
 function clave(id,op){return id+'|'+Object.keys(op).map(function(k){return op[k]}).join('/')}
 function agregar(id,op,q){
@@ -561,18 +588,19 @@ function pintar(){
   $('#total').textContent='Bs '+tot;
   $('#nota-total').textContent=sin?(sin===1?'1 producto se cotiza en el chat.':sin+' productos se cotizan en el chat.')+' El envío se suma según tu ciudad.':'El envío se suma según tu ciudad.';
   $('#enviar').disabled=!C.length;
-  $('#items').innerHTML=C.length?C.map(function(i,x){var p=byP[i.id];return '<div class="item"><img src="'+src(p)+'" alt=""><div><h4>'+esc(p.n)+'</h4><small>'+(opTxt(i.op)||(p.p?'Bs '+p.p+' c/u':'Precio a consultar'))+'</small></div><div class="der"><div class="qty"><button type="button" data-i="'+x+'" data-d="-1" aria-label="Menos">&minus;</button><span>'+i.q+'</span><button type="button" data-i="'+x+'" data-d="1" aria-label="Más">+</button></div><button class="quitar" type="button" data-x="'+x+'">Quitar</button></div></div>'}).join('')
+  $('#items').innerHTML=C.length?C.map(function(i,x){var p=byP[i.id];return '<div class="item"><img src="'+src(p)+'" alt=""><div><h4>'+esc(p.n)+'</h4><small>'+(esc(opTxt(i.op))||(p.p?'Bs '+p.p+' c/u':'Precio a consultar'))+'</small></div><div class="der"><div class="qty"><button type="button" data-i="'+x+'" data-d="-1" aria-label="Menos">&minus;</button><span>'+i.q+'</span><button type="button" data-i="'+x+'" data-d="1" aria-label="Más">+</button></div><button class="quitar" type="button" data-x="'+x+'">Quitar</button></div></div>'}).join('')
    :'<div class="vacio-c"><span class="script">Tu pedido está vacío</span>Agrega algo de la tienda y aparece aquí.</div>';
 }
 $('#items').addEventListener('click',function(e){
   var d=e.target.closest('[data-d]'),x=e.target.closest('[data-x]');
-  if(d){var i=C[+d.dataset.i];i.q+= +d.dataset.d;if(i.q<1)C.splice(+d.dataset.i,1)}
+  if(d){var i=C[+d.dataset.i];i.q=Math.min(99,i.q+ +d.dataset.d);if(i.q<1)C.splice(+d.dataset.i,1)}
   else if(x){C.splice(+x.dataset.x,1)}else return;
   guardar();pintar();
 });
 var caj=$('#cajon'),velo=$('.velo'),ult=null;
-function abrir(){ult=document.activeElement;caj.classList.add('on');velo.classList.add('on');caj.setAttribute('aria-hidden','false');document.body.classList.add('lock');setTimeout(function(){$('.cerrar',caj).focus()},50)}
-function cerrar(){caj.classList.remove('on');velo.classList.remove('on');caj.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(ult)ult.focus()}
+var fondo=document.querySelectorAll('.nav,main,.fin,.wa');
+function abrir(){ult=document.activeElement;caj.inert=false;fondo.forEach(function(el){el.inert=true});caj.classList.add('on');velo.classList.add('on');document.body.classList.add('lock');setTimeout(function(){$('.cerrar',caj).focus()},50)}
+function cerrar(){caj.classList.remove('on');velo.classList.remove('on');caj.inert=true;fondo.forEach(function(el){el.inert=false});document.body.classList.remove('lock');if(ult&&ult.focus)ult.focus()}
 document.querySelectorAll('[data-abrir]').forEach(function(b){b.addEventListener('click',abrir)});
 document.querySelectorAll('[data-cerrar]').forEach(function(b){b.addEventListener('click',cerrar)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&caj.classList.contains('on'))cerrar()});
@@ -588,19 +616,28 @@ $('#enviar').addEventListener('click',function(){
   L.push('Nombre: '+f.nombre.value.trim(),'Ciudad: '+f.ciudad.value,'Entrega: '+f.entrega.value);
   if(f.nota.value.trim())L.push('Nota: '+f.nota.value.trim());
   L.push('','Quedo atento al total y a los datos de pago.');
-  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
+  // Misma pestaña: los navegadores internos de TikTok y Facebook bloquean las pestañas nuevas
+  location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));
 });
 
 var tt;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1800)}
 
 pintar();aplicar();
 
-/* aparicion y video */
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* visor de video */
+var visor=$('#visor'),vv=$('#visor-video');
+document.querySelectorAll('[data-video]').forEach(function(b){b.addEventListener('click',function(){
+  vv.src=b.dataset.video;vv.poster=b.dataset.poster;visor.setAttribute('aria-label',b.dataset.titulo);
+  if(visor.showModal){visor.showModal();var p=vv.play();if(p&&p.catch)p.catch(function(){})}else{location.href=b.dataset.video}
+})});
+function cerrarVisor(){vv.pause();vv.removeAttribute('src');vv.load();if(visor.open)visor.close()}
+$('[data-cerrar-visor]').addEventListener('click',cerrarVisor);
+visor.addEventListener('click',function(e){if(e.target===visor)cerrarVisor()});
+visor.addEventListener('close',function(){vv.pause()});
+
+/* aparicion */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
-var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';if(!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){})}}else v.pause()})},{threshold:.35});
-document.querySelectorAll('video[data-auto]').forEach(function(v){vio.observe(v)});
 })();
 </script>
 </body>
