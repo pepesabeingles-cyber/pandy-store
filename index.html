@@ -27,6 +27,9 @@
   --navy:#161d4f;--navy-2:#222b6e;--rosa:#ec3a7c;--rosa-f:#d6185f;--rosa-2:#ff8fb3;--crema:#fff5e8;--oro:#ffc93c;
   --turquesa:#4fd1c5;--lila:#c9a7ff;--azul:#2f4bd8;--cafe:#3b2218;--tinta:#161d4f;
   --r:26px;--gut:clamp(16px,4vw,56px);
+  --ancho:1560px;
+  /* margen real de la columna centrada: lo usan las fotos para alinearse con el texto */
+  --margen:max(var(--gut),calc((100% - var(--ancho)) / 2 + var(--gut)));
   --disp:"Bricolage Grotesque",system-ui,sans-serif;--mano:"Caveat Brush","Segoe Print",cursive;
 }
 *{box-sizing:border-box;margin:0}
@@ -75,10 +78,10 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 
 /* hero inmersivo: la foto ocupa el lado derecho y se funde con el azul */
 .hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:100svh;background:var(--navy);isolation:isolate}
-.hero-foto{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:72%}
+.hero-foto{position:absolute;z-index:-1;top:0;right:0;bottom:0;left:calc(var(--margen) + clamp(340px,34vw,420px))}
 .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(22,29,79,.78) 10%,rgba(22,29,79,.2) 22%,rgba(22,29,79,0) 30%),linear-gradient(0deg,rgba(22,29,79,.75) 0%,rgba(22,29,79,0) 26%),linear-gradient(180deg,rgba(22,29,79,.55) 0%,rgba(22,29,79,0) 16%)}
-.hero .wrap{width:100%;padding-top:96px;padding-bottom:120px}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(22,29,79,.8) 12%,rgba(22,29,79,.25) 26%,rgba(22,29,79,0) 36%),linear-gradient(0deg,rgba(22,29,79,.75) 0%,rgba(22,29,79,0) 26%),linear-gradient(180deg,rgba(22,29,79,.55) 0%,rgba(22,29,79,0) 16%)}
+.hero .wrap{width:100%;max-width:var(--ancho);padding-top:96px;padding-bottom:120px}
 .hero-txt{max-width:600px}
 .hw{position:relative;margin-bottom:clamp(40px,5vw,60px)}
 .hero h1{font-size:clamp(4.4rem,10vw,9rem);text-shadow:0 4px 30px rgba(22,29,79,.5)}
@@ -95,7 +98,7 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 .hero .datos li::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--turquesa);margin-right:.5em}
 @media(max-width:880px){
   .hero{display:block;min-height:0}
-  .hero-foto{position:relative;width:100%;aspect-ratio:1;max-height:72svh}
+  .hero-foto{position:relative;left:auto;width:100%;aspect-ratio:1;max-height:72svh}
   .hero-foto img{object-position:50% 50%}
   .hero-foto::after{background:linear-gradient(0deg,var(--navy) 0%,rgba(22,29,79,.6) 18%,rgba(22,29,79,0) 42%),linear-gradient(180deg,rgba(22,29,79,.6) 0%,rgba(22,29,79,0) 20%)}
   .hero .wrap{padding-top:0;margin-top:-110px;position:relative;padding-bottom:110px}
@@ -104,7 +107,7 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 .onda{display:block;width:100%;height:clamp(44px,7vw,100px);position:absolute;left:0;bottom:-1px;z-index:3}
 .seccion{position:relative}
 
-.mq-wrap{overflow:hidden;position:relative;z-index:5;background:linear-gradient(var(--rosa) 50%,var(--crema) 50%);padding-block:8px}
+.mq-wrap{overflow:hidden;position:relative;z-index:5;background:linear-gradient(var(--rosa) 50%,var(--crema) 50%);padding-block:calc(1.15vw + 6px)}
 .marquee{background:var(--rosa);color:#fff;overflow:hidden;white-space:nowrap;border-block:3px solid var(--tinta);rotate:-1.2deg;margin:0 -20px}
 .marquee div{display:inline-flex;gap:1.3em;padding:13px 0;animation:corre 30s linear infinite;font-weight:800;font-size:clamp(1rem,1.6vw,1.3rem);text-transform:uppercase}
 .marquee i{font-style:normal;color:var(--oro)}
@@ -173,12 +176,12 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 }
 
 /* coffee inmersivo: la foto ocupa el lado izquierdo y se funde con el café */
-.coffee{background:#2e1a11;padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px);overflow:hidden;isolation:isolate}
-.coffee-foto{position:absolute;z-index:-1;left:0;top:50%;translate:0 -50%;width:58%;aspect-ratio:1122/864}
+.coffee{--txt:min(560px,40vw);--fw:calc(100% - var(--margen) - var(--txt) + 80px);background:#2e1a11;padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px);overflow:hidden;isolation:isolate}
+.coffee-foto{position:absolute;z-index:-1;left:0;top:50%;translate:0 -50%;width:var(--fw);max-height:100%;aspect-ratio:1122/864}
 .coffee-foto img{width:100%;height:100%;object-fit:cover}
 .coffee-foto::after{content:"";position:absolute;inset:-1px;background:linear-gradient(270deg,#2e1a11 0%,rgba(46,26,17,.7) 10%,rgba(46,26,17,0) 28%),linear-gradient(180deg,#2e1a11 0%,rgba(46,26,17,0) 16%),linear-gradient(0deg,#2e1a11 0%,rgba(46,26,17,0) 18%)}
-.coffee .wrap{width:100%;display:flex;justify-content:flex-end;min-height:calc(58vw * 864 / 1122 - 120px);align-items:center}
-.coffee-txt{width:min(560px,40vw)}
+.coffee .wrap{width:100%;max-width:var(--ancho);display:flex;justify-content:flex-end;align-items:center}
+.coffee-txt{width:var(--txt)}
 .coffee .mini{flex-wrap:nowrap}.coffee .mini button{flex:1;min-width:0}
 .coffee h2{font-size:clamp(2.6rem,6vw,5rem)}
 .coffee h2 .script{display:block;color:var(--turquesa);font-size:.6em;margin-top:.2em;rotate:-3deg;transform-origin:left}
@@ -199,7 +202,7 @@ h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.025em}
 .visor::backdrop{background:rgba(10,12,40,.8)}
 .visor video{width:100%;max-height:86vh;border-radius:24px;background:#000;display:block}
 .visor .cerrar{position:absolute;top:-14px;right:-14px;z-index:2}
-@media(max-width:860px){.coffee{padding-top:0}.coffee-foto{position:relative;translate:none;top:auto;width:100%}.coffee-txt{width:100%}.coffee .wrap{min-height:0}.coffee .mini{flex-wrap:wrap}.coffee-foto::after{background:linear-gradient(0deg,#2e1a11 0%,rgba(46,26,17,0) 35%),linear-gradient(180deg,#2e1a11 0%,rgba(46,26,17,0) 15%)}.coffee .wrap{margin-top:-60px;position:relative}}
+@media(max-width:860px){.coffee{padding-top:0}.coffee-foto{position:relative;translate:none;top:auto;width:100%;max-height:none}.coffee-txt{width:100%}.coffee .wrap{min-height:0}.coffee .mini{flex-wrap:wrap}.coffee-foto::after{background:linear-gradient(0deg,#2e1a11 0%,rgba(46,26,17,0) 35%),linear-gradient(180deg,#2e1a11 0%,rgba(46,26,17,0) 15%)}.coffee .wrap{margin-top:-60px;position:relative}}
 
 /* como comprar */
 .como{background:var(--navy-2);padding:clamp(90px,11vw,150px) 0 clamp(110px,13vw,170px)}
